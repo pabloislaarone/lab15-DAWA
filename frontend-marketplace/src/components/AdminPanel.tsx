@@ -2,11 +2,15 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { PackagePlus, Pencil, Trash2, X } from 'lucide-react';
 import { saveProduct, deleteProduct } from '@/actions/products';
+import { categoryColor } from '@/lib/categoryColors';
+import { inputClass, labelClass, primaryButton, secondaryButton } from '@/lib/ui';
 import type { Category, Product } from '@/types/product';
-
-const inputClass =
-  'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 text-gray-900';
+import Notice from './Notice';
+import PriceTag from './PriceTag';
+import ProductImage from './ProductImage';
+import Swatch from './Swatch';
 
 const emptyForm = { nombre: '', precio: '', descripcion: '', categoryId: '', imageUrl: '' };
 
@@ -21,7 +25,11 @@ export default function AdminPanel({
   const [pending, startTransition] = useTransition();
   const [formData, setFormData] = useState(emptyForm);
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const editing = products.find((p) => p.id === editingId);
+  const formColor = categoryColor(categories.find((c) => String(c.id) === formData.categoryId));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,12 +65,20 @@ export default function AdminPanel({
     setMessage(null);
   };
 
-  const handleDelete = (id: number) => {
-    if (!confirm('¿Estás seguro?')) return;
+  const handleDelete = (product: Product) => {
+    if (!confirm(`¿Eliminar "${product.nombre}"? Esta acción no se puede deshacer.`)) return;
+    setDeletingId(product.id);
     startTransition(async () => {
-      const result = await deleteProduct(id);
+      const result = await deleteProduct(product.id);
       setMessage({ ok: result.ok, text: result.message });
-      if (result.ok) router.refresh();
+      if (result.ok) {
+        if (editingId === product.id) {
+          setFormData(emptyForm);
+          setEditingId(null);
+        }
+        router.refresh();
+      }
+      setDeletingId(null);
     });
   };
 
@@ -72,55 +88,84 @@ export default function AdminPanel({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">Administración de Productos</h1>
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mb-6 flex items-end justify-between gap-4">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Administrar productos</h1>
+        <p className="tabular shrink-0 whitespace-nowrap pb-1 text-sm text-ink-mute">
+          {products.length} {products.length === 1 ? 'producto' : 'productos'}
+        </p>
+      </div>
 
       {message && (
-        <div
-          className={`mb-6 rounded-md border px-4 py-3 text-sm ${
-            message.ok
-              ? 'border-green-200 bg-green-50 text-green-700'
-              : 'border-red-200 bg-red-50 text-red-700'
-          }`}
-        >
+        <Notice tone={message.ok ? 'ok' : 'error'} className="mb-6">
           {message.text}
-        </div>
+        </Notice>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-1">
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">
-              {editingId ? 'Editar Producto' : 'Crear Producto'}
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8">
+        <section
+          aria-labelledby="form-title"
+          className="rounded-[4px] border border-line bg-panel p-5 lg:sticky lg:top-6"
+        >
+          <div className="mb-5 flex items-center justify-between gap-3">
+            <h2 id="form-title" className="flex items-center gap-2 text-lg font-bold">
+              {editingId ? (
+                <Pencil className="size-4" strokeWidth={2.25} aria-hidden />
+              ) : (
+                <PackagePlus className="size-4" strokeWidth={2.25} aria-hidden />
+              )}
+              {editingId ? 'Editar producto' : 'Nuevo producto'}
             </h2>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.nombre}
-                  onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                  className={inputClass}
-                />
-              </div>
+            {editingId && (
+              <button
+                type="button"
+                onClick={handleCancel}
+                className="inline-flex size-8 items-center justify-center rounded-[4px] text-ink-soft hover:bg-shelf hover:text-ink"
+                aria-label="Cancelar edición"
+              >
+                <X className="size-4" strokeWidth={2.25} aria-hidden />
+              </button>
+            )}
+          </div>
 
+          {editing && (
+            <p className="-mt-3 mb-4 text-sm text-ink-soft">
+              Editando <span className="font-semibold text-ink">{editing.nombre}</span>
+            </p>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="f-nombre" className={labelClass}>Nombre</label>
+              <input
+                id="f-nombre"
+                type="text"
+                required
+                value={formData.nombre}
+                onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Precio</label>
+                <label htmlFor="f-precio" className={labelClass}>Precio (S/)</label>
                 <input
+                  id="f-precio"
                   type="number"
                   step="0.01"
                   min="0.01"
                   required
+                  inputMode="decimal"
                   value={formData.precio}
                   onChange={(e) => setFormData({ ...formData, precio: e.target.value })}
-                  className={inputClass}
+                  className={`${inputClass} tabular`}
                 />
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Categoría</label>
+                <label htmlFor="f-categoria" className={labelClass}>Categoría</label>
                 <select
+                  id="f-categoria"
                   value={formData.categoryId}
                   onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
                   className={inputClass}
@@ -133,103 +178,137 @@ export default function AdminPanel({
                   ))}
                 </select>
               </div>
+            </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">URL de imagen</label>
-                <input
-                  type="url"
-                  placeholder="https://..."
-                  value={formData.imageUrl}
-                  onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                  className={inputClass}
-                />
+            {formData.precio && Number(formData.precio) > 0 && (
+              <div className="flex items-center gap-3 rounded-[4px] bg-shelf px-3 py-2.5">
+                <span className="text-xs font-semibold text-ink-soft">Así se verá:</span>
+                <PriceTag value={formData.precio} color={formColor} size="sm" />
               </div>
+            )}
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
-                <textarea
-                  rows={3}
-                  value={formData.descripcion}
-                  onChange={(e) => setFormData({ ...formData, descripcion: e.target.value })}
-                  className={inputClass}
-                />
-              </div>
+            <div>
+              <label htmlFor="f-imagen" className={labelClass}>URL de la imagen</label>
+              <input
+                id="f-imagen"
+                type="url"
+                placeholder="https://…"
+                value={formData.imageUrl}
+                onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
+                className={inputClass}
+              />
+            </div>
 
-              <div className="flex gap-2">
-                <button
-                  type="submit"
-                  disabled={pending}
-                  className="flex-1 bg-gray-900 text-white py-2 rounded-md hover:bg-gray-800 transition-colors disabled:opacity-60"
-                >
-                  {pending ? 'Guardando...' : editingId ? 'Actualizar' : 'Crear'}
+            <div>
+              <label htmlFor="f-descripcion" className={labelClass}>Descripción</label>
+              <textarea
+                id="f-descripcion"
+                rows={3}
+                value={formData.descripcion}
+                onChange={(e) => setFormData({ ...formData, descripcion: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+
+            <div className="flex gap-2 pt-1">
+              <button type="submit" disabled={pending} className={`${primaryButton} flex-1`}>
+                {pending && !deletingId ? 'Guardando…' : editingId ? 'Guardar cambios' : 'Agregar producto'}
+              </button>
+              {editingId && (
+                <button type="button" onClick={handleCancel} className={secondaryButton}>
+                  Cancelar
                 </button>
-                {editingId && (
-                  <button
-                    type="button"
-                    onClick={handleCancel}
-                    className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors text-gray-600"
-                  >
-                    Cancelar
-                  </button>
-                )}
-              </div>
-            </form>
-          </div>
-        </div>
+              )}
+            </div>
+          </form>
+        </section>
 
-        <div className="lg:col-span-2">
-          <div className="bg-white border border-gray-200 rounded-lg overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Imagen</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nombre</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Categoría</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Precio</th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Acciones</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {products.map((product) => (
-                  <tr key={product.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">
-                      {product.imageUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={product.imageUrl}
-                          alt={product.nombre}
-                          className="w-12 h-12 object-cover rounded"
-                        />
-                      ) : (
-                        <div className="w-12 h-12 bg-gray-100 rounded" />
-                      )}
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{product.nombre}</td>
-                    <td className="px-6 py-4 text-sm text-gray-600">
-                      {product.category?.nombre || '—'}
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-900">S/ {product.precio}</td>
-                    <td className="px-6 py-4 text-sm text-right whitespace-nowrap">
-                      <button
-                        onClick={() => handleEdit(product)}
-                        className="text-gray-600 hover:text-gray-900 mr-4"
-                      >
-                        Editar
-                      </button>
-                      <button
-                        onClick={() => handleDelete(product.id)}
-                        disabled={pending}
-                        className="text-red-600 hover:text-red-800"
-                      >
-                        Eliminar
-                      </button>
-                    </td>
+        <section aria-label="Productos" className="overflow-hidden rounded-[4px] border border-line bg-panel">
+          {products.length === 0 ? (
+            <div className="px-6 py-14 text-center">
+              <p className="font-semibold">Todavía no hay productos.</p>
+              <p className="mt-1 text-sm text-ink-soft">
+                Agrega el primero con el formulario; aparecerá aquí y en el catálogo.
+              </p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-line bg-shelf/60 text-xs font-semibold text-ink-soft">
+                  <tr>
+                    <th scope="col" className="px-3 py-3 sm:px-4">Producto</th>
+                    <th scope="col" className="hidden px-4 py-3 md:table-cell">Categoría</th>
+                    <th scope="col" className="px-2 py-3 sm:px-4">Precio</th>
+                    <th scope="col" className="px-4 py-3 text-right">
+                      <span className="sr-only">Acciones</span>
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {products.map((product) => {
+                    const color = categoryColor(product.category);
+                    const isEditing = editingId === product.id;
+                    return (
+                      <tr
+                        key={product.id}
+                        className={`transition-colors duration-150 ${
+                          isEditing ? 'bg-sign/10' : 'hover:bg-ground'
+                        } ${deletingId === product.id ? 'opacity-50' : ''}`}
+                      >
+                        <td className="px-3 py-3 sm:px-4">
+                          <div className="flex items-center gap-3">
+                            <ProductImage
+                              src={product.imageUrl}
+                              alt=""
+                              className="hidden size-11 shrink-0 rounded-[3px] border border-line sm:flex [&_svg]:size-4 [&_span]:hidden"
+                            />
+                            <div className="min-w-0">
+                              <p className="font-semibold text-ink">{product.nombre}</p>
+                              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-mute md:hidden">
+                                <Swatch color={color} className="size-2" />
+                                {product.category?.nombre ?? 'Sin categoría'}
+                              </p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="hidden px-4 py-3 text-ink-soft md:table-cell">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Swatch color={color} className="size-2" />
+                            {product.category?.nombre ?? 'Sin categoría'}
+                          </span>
+                        </td>
+                        <td className="px-2 py-3 sm:px-4">
+                          <PriceTag value={product.precio} color={color} size="sm" />
+                        </td>
+                        <td className="whitespace-nowrap px-2 py-3 text-right sm:px-4">
+                          <button
+                            onClick={() => handleEdit(product)}
+                            aria-label={`Editar ${product.nombre}`}
+                            className="inline-flex items-center gap-1 rounded-[4px] px-2 py-1.5 font-semibold text-ink-soft transition-colors duration-200 hover:bg-shelf hover:text-ink"
+                          >
+                            <Pencil className="size-3.5" strokeWidth={2.25} aria-hidden />
+                            <span className="hidden sm:inline">Editar</span>
+                          </button>
+                          <button
+                            onClick={() => handleDelete(product)}
+                            disabled={pending}
+                            aria-label={`Eliminar ${product.nombre}`}
+                            className="inline-flex items-center gap-1 rounded-[4px] px-2 py-1.5 sm:ml-1 font-semibold text-error transition-colors duration-200 hover:bg-error-bg disabled:opacity-50"
+                          >
+                            <Trash2 className="size-3.5" strokeWidth={2.25} aria-hidden />
+                            <span className="hidden sm:inline">
+                              {deletingId === product.id ? 'Eliminando…' : 'Eliminar'}
+                            </span>
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

@@ -1,1 +1,72 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Puesto: melamina, tinta y letrero */
+  --color-ground: #f2f4f5;
+  --color-panel: #ffffff;
+  --color-shelf: #e6e9ea;
+  --color-line: #d3d7d9;
+  --color-ink: #141513;
+  --color-ink-soft: #4a4d46;
+  --color-ink-mute: #6b6f66;
+  --color-sign: #ff6a1a;
+  --color-sign-deep: #e0520a;
+
+  /* Cartulinas fosforescentes (una por categoría) */
+  --color-tag-naranja: #ff8a3d;
+  --color-tag-lima: #c8f03c;
+  --color-tag-amarillo: #ffe14d;
+  --color-tag-rosa: #ff7eb6;
+  --color-tag-celeste: #6fe0ff;
+  --color-tag-lila: #c9a8ff;
+
+  /* Estados */
+  --color-ok: #1f7a3d;
+  --color-ok-bg: #e6f4ea;
+  --color-error: #b42318;
+  --color-error-bg: #fdecea;
+}
+
+html {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-tag-lima);
+  color: var(--color-ink);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-sign-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Números de precio y tablas con cifras alineadas */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fuente condensada para precios y la placa del puesto */
+.condensed {
+  font-stretch: 68%;
+}
+
+* {
+  scrollbar-color: var(--color-line) transparent;
+}

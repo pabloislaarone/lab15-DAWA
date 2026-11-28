@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T17:49:15.988760+00:00",
+  "title": "Design System: Puesto 404",
+  "extensions": {
+    "colorMeta": {
+      "sign": {
+        "role": "primary",
+        "displayName": "Letrero",
+        "tonalRamp": [
+          "#250000",
+          "#510000",
+          "#821500",
+          "#b72d00",
+          "#dc5c18",
+          "#f88d60",
+          "#ffb995",
+          "#ffdcc0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262725",
+          "#444543",
+          "#656664",
+          "#888987",
+          "#adaeac",
+          "#d0d1d0",
+          "#eeefed"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Melamina",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262727",
+          "#444546",
+          "#656667",
+          "#88898a",
+          "#adaeaf",
+          "#d0d1d2",
+          "#eeeeef"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "shelf": {
+        "role": "neutral",
+        "displayName": "Repisa",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#252727",
+          "#434546",
+          "#646667",
+          "#878a8a",
+          "#acaeaf",
+          "#cfd1d2",
+          "#edefef"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#252728",
+          "#434547",
+          "#636768",
+          "#868a8b",
+          "#acaeb0",
+          "#cfd1d2",
+          "#edeff0"
+        ]
+      },
+      "tag-naranja": {
+        "role": "tertiary",
+        "displayName": "Cartulina naranja",
+        "tonalRamp": [
+          "#200000",
+          "#4a0f00",
+          "#782800",
+          "#a94200",
+          "#ce6a25",
+          "#ea9765",
+          "#ffbf99",
+          "#ffe1c3"
+        ]
+      },
+      "tag-lima": {
+        "role": "tertiary",
+        "displayName": "Cartulina lima",
+        "tonalRamp": [
+          "#070f00",
+          "#1e2d00",
+          "#394f00",
+          "#567300",
+          "#799800",
+          "#9fbc4b",
+          "#c5dd88",
+          "#e5f8b7"
+        ]
+      },
+      "tag-amarillo": {
+        "role": "tertiary",
+        "displayName": "Cartulina amarilla",
+        "tonalRamp": [
+          "#140900",
+          "#342400",
+          "#584300",
+          "#7f6300",
+          "#a28800",
+          "#c2ae50",
+          "#e1d28b",
+          "#fbf0b9"
+        ]
+      },
+      "tag-rosa": {
+        "role": "tertiary",
+        "displayName": "Cartulina rosa",
+        "tonalRamp": [
+          "#1f000d",
+          "#490629",
+          "#761d49",
+          "#a6346b",
+          "#cc5e8e",
+          "#e98db2",
+          "#ffb7d5",
+          "#ffdbf1"
+        ]
+      },
+      "tag-celeste": {
+        "role": "tertiary",
+        "displayName": "Cartulina celeste",
+        "tonalRamp": [
+          "#000f19",
+          "#002d3c",
+          "#004f64",
+          "#00738e",
+          "#3097b1",
+          "#70bbd0",
+          "#a2dced",
+          "#cbf7ff"
+        ]
+      },
+      "tag-lila": {
+        "role": "tertiary",
+        "displayName": "Cartulina lila",
+        "tonalRamp": [
+          "#10041e",
+          "#2d1b45",
+          "#4e3770",
+          "#72549e",
+          "#9578c2",
+          "#b7a1de",
+          "#d9c7f9",
+          "#f4e7ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Título de página",
+        "purpose": "Catálogo, categoría y Administrar productos."
+      },
+      "price": {
+        "displayName": "Precio condensado",
+        "purpose": "Cifras de la cartulina y la placa; font-stretch 68%, cifras tabulares."
+      },
+      "body": {
+        "displayName": "Cuerpo",
+        "purpose": "Descripciones y metadatos."
+      },
+      "label": {
+        "displayName": "Etiqueta",
+        "purpose": "Labels, chips, navegación y botones."
+      },
+      "section-title": {
+        "displayName": "Título de sección",
+        "purpose": "Encabezados de paneles del admin."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tag",
+        "value": "drop-shadow(0 2px 3px rgba(20,21,19,0.22))",
+        "purpose": "Cartulina de precio (filter, porque clip-path recorta box-shadow)."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 8px 20px -8px rgba(20,21,19,0.25)",
+        "purpose": "Tarjeta de producto al pasar el mouse."
+      },
+      {
+        "name": "auth-panel",
+        "value": "0 10px 30px -18px rgba(20,21,19,0.35)",
+        "purpose": "Panel de login y registro."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "200ms ease-out",
+        "purpose": "Hover de enlaces, botones, chips y tarjetas."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de cada pantalla.",
+      "html": "<button class=\"ds-btn-primary\">Agregar producto</button>",
+      "css": ".ds-btn-primary{font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;background:#141513;color:#fff;padding:10px 16px;border:none;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}.ds-btn-primary:hover{background:#2a2c28}.ds-btn-primary:focus-visible{outline:2px solid #141513;outline-offset:2px}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cancelar y acciones de apoyo.",
+      "html": "<button class=\"ds-btn-secondary\">Cancelar</button>",
+      "css": ".ds-btn-secondary{font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;background:#fff;color:#141513;padding:10px 16px;border:1px solid #d3d7d9;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s}.ds-btn-secondary:hover{border-color:#141513}.ds-btn-secondary:focus-visible{outline:2px solid #141513;outline-offset:2px}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Inputs de formularios.",
+      "html": "<input class=\"ds-input\" placeholder=\"Nombre del producto\">",
+      "css": ".ds-input{font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;background:#fff;color:#141513;padding:8px 12px;border:1px solid #d3d7d9;border-radius:4px;font-size:15px;caret-color:#e0520a;transition:border-color .2s}.ds-input:hover{border-color:rgba(20,21,19,.4)}.ds-input:focus{outline:none;border-color:#141513;box-shadow:0 0 0 2px rgba(255,106,26,.6)}"
+    },
+    {
+      "name": "Chip de categoría",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtro del catálogo; activo se rellena con su cartulina.",
+      "html": "<span class=\"ds-chip\"><i class=\"ds-sw\"></i>Audio</span> <span class=\"ds-chip ds-chip-on\">Monitores</span>",
+      "css": ".ds-chip{font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#141513;border:1px solid #d3d7d9;border-radius:9999px;padding:6px 14px;font-size:14px;font-weight:600;transition:border-color .2s}.ds-chip:hover{border-color:#141513}.ds-sw{width:10px;height:10px;border-radius:2px;background:#ff7eb6;box-shadow:0 0 0 1px rgba(20,21,19,.2)}.ds-chip-on{background:#ffe14d;border-color:#141513}"
+    },
+    {
+      "name": "Letrero de navegación",
+      "kind": "nav",
+      "refersTo": "nav-band",
+      "description": "Franja naranja con placa y enlaces.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-plate\">PUESTO <b>404</b></span><a class=\"ds-link ds-on\">Catálogo</a><a class=\"ds-link\">Administrar</a></nav>",
+      "css": ".ds-nav{font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:12px;background:#ff6a1a;height:64px;padding:0 16px}.ds-plate{background:#141513;color:#fff;font-weight:900;font-stretch:68%;font-size:20px;padding:6px 12px;border-radius:3px;margin-right:12px}.ds-plate b{background:#ff6a1a;color:#141513;padding:2px 6px;border-radius:2px}.ds-link{color:#141513;font-size:14px;font-weight:600;padding:6px 12px;border-radius:3px;cursor:pointer}.ds-link:hover{background:rgba(20,21,19,.1)}.ds-on{background:#141513;color:#fff}"
+    },
+    {
+      "name": "Cartulina de precio",
+      "kind": "custom",
+      "refersTo": "price-tag",
+      "description": "Precio en el color de la categoría, con punta recortada y perforación.",
+      "html": "<span class=\"ds-tagw\"><span class=\"ds-tag\"><i></i><small>S/</small>2,499.90</span></span>",
+      "css": ".ds-tagw{display:inline-flex;filter:drop-shadow(0 2px 3px rgba(20,21,19,.22))}.ds-tag{font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;position:relative;display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 14px 0 28px;background:#ff8a3d;color:#141513;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);font-weight:900;font-stretch:68%;font-size:24px;font-variant-numeric:tabular-nums}.ds-tag small{font-size:12px;font-weight:600}.ds-tag i{position:absolute;left:13px;top:50%;width:8px;height:8px;border-radius:50%;background:#f2f4f5;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(20,21,19,.3)}"
+    },
+    {
+      "name": "Tarjeta de producto",
+      "kind": "card",
+      "refersTo": "price-tag",
+      "description": "Foto 4:3, cartulina sobre el borde, nombre, descripción y categoría.",
+      "html": "<a class=\"ds-card\"><div class=\"ds-ph\"></div><div class=\"ds-cb\"><b>Mouse Logitech M185</b><p>Mouse inalámbrico compacto</p></div></a>",
+      "css": ".ds-card{font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;display:block;width:240px;background:#fff;border:1px solid #d3d7d9;border-radius:4px;overflow:hidden;transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s}.ds-card:hover{transform:translateY(-2px);border-color:rgba(20,21,19,.4);box-shadow:0 8px 20px -8px rgba(20,21,19,.25)}.ds-ph{aspect-ratio:4/3;background:#e6e9ea}.ds-cb{padding:16px}.ds-cb b{font-size:15px;color:#141513}.ds-cb p{margin:6px 0 0;font-size:14px;color:#4a4d46}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El stand de la galería",
+    "overview": "Puesto 404 se lee como un stand de tecnología en una galería de Lima: un letrero naranja arriba, una vitrina ordenada y precios escritos en cartulinas fosforescentes que se ven antes que cualquier otra cosa. Es una pantalla para trabajar (encontrar un producto, comparar precios, administrar el catálogo), así que la estructura es la de cualquier tienda: navegación, filtros, tarjetas y tabla estándar. El mundo del stand aporta solo el tipo de letra, los colores, la densidad y un gesto propio: la cartulina de precio.\n\nEl fondo es blanco melamina frío; el color fuerte vive en dos lugares: la franja del letrero y las cartulinas, una por categoría. Todo lo demás es tinta casi negra sobre blanco.",
+    "keyCharacteristics": [
+      "Franja naranja de letrero con placa negra \"PUESTO 404\" en condensada negra.",
+      "Precio como cartulina recortada con perforación, en el color de la categoría.",
+      "Una sola familia tipográfica (Archivo) con dos anchos: normal para la interfaz, condensada para precios y placa.",
+      "Interfaz estándar: chips, tabla, inputs y botones que cualquier comprador ya sabe usar."
+    ],
+    "rules": [
+      {
+        "name": "The Una Cartulina Rule",
+        "body": "Cada categoría tiene un solo color de cartulina y ese color la acompaña en todas las pantallas; no se usan los colores de cartulina como decoración fuera de categoría y precio.",
+        "section": "colors"
+      },
+      {
+        "name": "The Letrero Rule",
+        "body": "El naranja del letrero es de la franja superior; dentro de la página la acción principal es tinta negra.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensada Solo Para Cifras Rule",
+        "body": "La condensada negra se reserva para precios, la placa y el 404; títulos, botones y etiquetas usan el ancho normal.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** mostrar todo precio con la cartulina de su categoría y \"S/\" con dos decimales.",
+      "**Do** mantener navegación, filtros, tabla y formularios como controles estándar.",
+      "**Do** usar tinta negra para la acción principal de cada pantalla.",
+      "**Do** escribir errores que digan el problema y cómo seguir."
+    ],
+    "donts": [
+      "**Don't** rotar cartulinas, añadir texturas de papel ni efectos de marcador: el gesto es la forma, no un disfraz.",
+      "**Don't** usar el naranja del letrero en botones o textos.",
+      "**Don't** poner etiquetas pequeñas encima de los títulos (kickers).",
+      "**Don't** usar la condensada negra en títulos o botones.",
+      "**Don't** inventar stock, reseñas, descuentos ni envíos: la tienda no los tiene."
+    ]
+  }
+}

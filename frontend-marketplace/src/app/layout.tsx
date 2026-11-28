@@ -1,3 +1,4 @@
+import '@fontsource-variable/archivo/wdth.css';
 import './globals.css';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
@@ -7,8 +8,8 @@ import Footer from '@/components/Footer';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'ProductStore',
-  description: 'Gestión de productos',
+  title: 'Puesto 404',
+  description: 'Catálogo de tecnología con precios en soles',
 };
 
 export default function RootLayout({
@@ -18,11 +19,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es">
-      <body className="min-h-screen flex flex-col bg-gray-100">
+      <body className="min-h-screen flex flex-col bg-ground text-ink">
         <Navbar />
-        <main className="flex-1 bg-gray-100">
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

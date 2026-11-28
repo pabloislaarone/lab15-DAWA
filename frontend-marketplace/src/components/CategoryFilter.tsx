@@ -1,6 +1,9 @@
 import Link from 'next/link';
+import { categoryColor } from '@/lib/categoryColors';
 import type { Category } from '@/types/product';
+import Swatch from './Swatch';
 
+// Chips de categoría con el color de su cartulina
 export default function CategoryFilter({
   categories,
   selected,
@@ -8,24 +11,41 @@ export default function CategoryFilter({
   categories: Category[];
   selected?: string;
 }) {
-  const base = 'px-4 py-1.5 rounded-full border text-sm transition-colors';
-  const active = 'bg-gray-900 text-white border-gray-900';
-  const inactive = 'bg-white text-gray-700 border-gray-300 hover:border-gray-900';
+  const base =
+    'inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors duration-200';
 
   return (
-    <div className="flex flex-wrap gap-2 mb-8">
-      <Link href="/" className={`${base} ${!selected ? active : inactive}`}>
-        Todas
-      </Link>
-      {categories.map((c) => (
-        <Link
-          key={c.id}
-          href={`/?categoryId=${c.id}`}
-          className={`${base} ${selected === String(c.id) ? active : inactive}`}
-        >
-          {c.nombre}
-        </Link>
-      ))}
-    </div>
+    <nav aria-label="Filtrar por categoría" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <ul className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
+        <li>
+          <Link
+            href="/"
+            aria-current={!selected ? 'page' : undefined}
+            className={`${base} ${
+              !selected ? 'border-ink bg-ink text-panel' : 'border-line bg-panel text-ink hover:border-ink'
+            }`}
+          >
+            Todas
+          </Link>
+        </li>
+        {categories.map((c) => {
+          const active = selected === String(c.id);
+          const color = categoryColor(c);
+          return (
+            <li key={c.id}>
+              <Link
+                href={`/?categoryId=${c.id}`}
+                aria-current={active ? 'page' : undefined}
+                className={`${base} ${active ? 'border-ink text-ink' : 'border-line bg-panel text-ink hover:border-ink'}`}
+                style={active ? { backgroundColor: color } : undefined}
+              >
+                {!active && <Swatch color={color} />}
+                {c.nombre}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

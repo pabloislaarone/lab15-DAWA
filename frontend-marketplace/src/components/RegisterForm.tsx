@@ -3,10 +3,9 @@
 import { startTransition, useActionState } from 'react';
 import Link from 'next/link';
 import { registerAction } from '@/actions/auth';
+import { inputClass, labelClass, primaryButton } from '@/lib/ui';
 import type { FormState } from '@/types/auth';
-
-const inputClass =
-  'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 text-gray-900';
+import Notice from './Notice';
 
 export default function RegisterForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(registerAction, {});
@@ -21,35 +20,34 @@ export default function RegisterForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
-        <input type="text" name="nombre" required autoComplete="name" className={inputClass} />
+        <label htmlFor="nombre" className={labelClass}>Nombre</label>
+        <input id="nombre" type="text" name="nombre" required autoComplete="name" className={inputClass} />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-        <input type="email" name="email" required autoComplete="email" className={inputClass} />
+        <label htmlFor="email" className={labelClass}>Correo</label>
+        <input id="email" type="email" name="email" required autoComplete="email" className={inputClass} />
       </div>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
-        <input type="password" name="password" required minLength={6} autoComplete="new-password" className={inputClass} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="password" className={labelClass}>Contraseña</label>
+          <input id="password" type="password" name="password" required minLength={6} autoComplete="new-password" className={inputClass} />
+        </div>
+        <div>
+          <label htmlFor="confirm" className={labelClass}>Repite la contraseña</label>
+          <input id="confirm" type="password" name="confirm" required minLength={6} autoComplete="new-password" className={inputClass} />
+        </div>
       </div>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Confirmar contraseña</label>
-        <input type="password" name="confirm" required minLength={6} autoComplete="new-password" className={inputClass} />
-      </div>
+      <p className="-mt-2 text-xs text-ink-mute">Mínimo 6 caracteres.</p>
 
-      {state.error && <p className="text-sm text-red-600">{state.error}</p>}
+      {state.error && <Notice tone="error">{state.error}</Notice>}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full bg-gray-900 text-white py-2 rounded-md hover:bg-gray-800 transition-colors disabled:opacity-60"
-      >
-        {pending ? 'Creando cuenta...' : 'Crear cuenta'}
+      <button type="submit" disabled={pending} className={`${primaryButton} w-full`}>
+        {pending ? 'Creando tu cuenta…' : 'Crear cuenta'}
       </button>
 
-      <p className="text-sm text-center text-gray-600">
+      <p className="text-center text-sm text-ink-soft">
         ¿Ya tienes cuenta?{' '}
-        <Link href="/login" className="text-gray-900 font-medium hover:underline">
+        <Link href="/login" className="font-semibold text-ink underline">
           Inicia sesión
         </Link>
       </p>

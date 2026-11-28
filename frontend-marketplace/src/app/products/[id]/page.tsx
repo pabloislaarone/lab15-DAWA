@@ -1,5 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import PriceTag from '@/components/PriceTag';
+import ProductImage from '@/components/ProductImage';
+import Swatch from '@/components/Swatch';
+import { categoryColor } from '@/lib/categoryColors';
 import { getProduct } from '@/lib/data';
 
 export default async function ProductDetailPage({
@@ -14,41 +19,44 @@ export default async function ProductDetailPage({
     notFound();
   }
 
+  const color = categoryColor(product.category);
+  const backHref = product.category ? `/?categoryId=${product.category.id}` : '/';
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <Link
-        href="/"
-        className="inline-block mb-6 text-gray-600 hover:text-gray-900 transition-colors"
+        href={backHref}
+        className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors duration-200 hover:text-ink"
       >
-        ← Volver a productos
+        <ArrowLeft className="size-4" strokeWidth={2.25} aria-hidden />
+        {product.category ? `Volver a ${product.category.nombre}` : 'Volver al catálogo'}
       </Link>
 
-      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-        {product.imageUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={product.imageUrl} alt={product.nombre} className="w-full max-h-96 object-cover" />
-        )}
+      <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+        <div className="overflow-hidden rounded-[4px] border border-line bg-panel">
+          <ProductImage src={product.imageUrl} alt={product.nombre} className="aspect-square w-full" />
+        </div>
 
-        <div className="p-8">
-          {product.category && (
-            <span className="text-xs uppercase tracking-wide text-gray-500">
-              {product.category.nombre}
-            </span>
-          )}
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">{product.nombre}</h1>
+        <div className="flex flex-col">
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl">
+            {product.nombre}
+          </h1>
 
-          <div className="text-3xl font-bold text-gray-900 mb-6">S/ {product.precio}</div>
+          <p className="mt-3 flex items-center gap-2 text-sm font-medium text-ink-soft">
+            <Swatch color={color} />
+            {product.category?.nombre ?? 'Sin categoría'}
+          </p>
 
-          {product.descripcion && (
-            <div className="mb-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-2">Descripción</h2>
-              <p className="text-gray-600 leading-relaxed">{product.descripcion}</p>
-            </div>
-          )}
+          <PriceTag value={product.precio} color={color} size="lg" className="mt-8" />
 
-          <div className="pt-6 border-t border-gray-200 text-sm text-gray-500">
-            ID del producto: {product.id}
+          <div className="mt-10 border-t border-line pt-6">
+            <h2 className="text-sm font-semibold">Descripción</h2>
+            <p className="mt-2 max-w-[65ch] leading-relaxed text-ink-soft">
+              {product.descripcion || 'Este producto todavía no tiene descripción.'}
+            </p>
           </div>
+
+          <p className="tabular mt-6 text-xs text-ink-mute">Código de producto: {product.id}</p>
         </div>
       </div>
     </div>
