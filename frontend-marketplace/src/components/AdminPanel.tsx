@@ -4,15 +4,15 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { PackagePlus, Pencil, Trash2, X } from 'lucide-react';
 import { saveProduct, deleteProduct } from '@/actions/products';
-import { categoryColor } from '@/lib/categoryColors';
+import { discountPercent } from '@/lib/format';
 import { inputClass, labelClass, primaryButton, secondaryButton } from '@/lib/ui';
 import type { Category, Product } from '@/types/product';
+import DiscountBadge from './DiscountBadge';
 import Notice from './Notice';
-import PriceTag from './PriceTag';
+import Price from './Price';
 import ProductImage from './ProductImage';
-import Swatch from './Swatch';
 
-const emptyForm = { nombre: '', precio: '', descripcion: '', categoryId: '', imageUrl: '' };
+const emptyForm = { nombre: '', marca: '', precio: '', precioRegular: '', descripcion: '', categoryId: '', imageUrl: '' };
 
 export default function AdminPanel({
   products,
@@ -29,7 +29,7 @@ export default function AdminPanel({
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   const editing = products.find((p) => p.id === editingId);
-  const formColor = categoryColor(categories.find((c) => String(c.id) === formData.categoryId));
+  const previewPct = discountPercent(formData.precio || 0, formData.precioRegular || null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,6 +41,8 @@ export default function AdminPanel({
           descripcion: formData.descripcion || undefined,
           categoryId: formData.categoryId ? Number(formData.categoryId) : null,
           imageUrl: formData.imageUrl,
+          marca: formData.marca,
+          precioRegular: formData.precioRegular ? parseFloat(formData.precioRegular) : null,
         },
         editingId ?? undefined
       );
@@ -56,7 +58,9 @@ export default function AdminPanel({
   const handleEdit = (product: Product) => {
     setFormData({
       nombre: product.nombre,
+      marca: product.marca || '',
       precio: product.precio.toString(),
+      precioRegular: product.precioRegular ? product.precioRegular.toString() : '',
       descripcion: product.descripcion || '',
       categoryId: product.categoryId ? String(product.categoryId) : '',
       imageUrl: product.imageUrl || '',
@@ -90,7 +94,7 @@ export default function AdminPanel({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <div className="mb-6 flex items-end justify-between gap-4">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Administrar productos</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Administrar productos</h1>
         <p className="tabular shrink-0 whitespace-nowrap pb-1 text-sm text-ink-mute">
           {products.length} {products.length === 1 ? 'producto' : 'productos'}
         </p>
@@ -102,10 +106,10 @@ export default function AdminPanel({
         </Notice>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-8">
         <section
           aria-labelledby="form-title"
-          className="rounded-[4px] border border-line bg-panel p-5 lg:sticky lg:top-6"
+          className="rounded-[8px] border border-line bg-panel p-5 lg:sticky lg:top-6"
         >
           <div className="mb-5 flex items-center justify-between gap-3">
             <h2 id="form-title" className="flex items-center gap-2 text-lg font-bold">
@@ -149,17 +153,13 @@ export default function AdminPanel({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="f-precio" className={labelClass}>Precio (S/)</label>
+                <label htmlFor="f-marca" className={labelClass}>Marca</label>
                 <input
-                  id="f-precio"
-                  type="number"
-                  step="0.01"
-                  min="0.01"
-                  required
-                  inputMode="decimal"
-                  value={formData.precio}
-                  onChange={(e) => setFormData({ ...formData, precio: e.target.value })}
-                  className={`${inputClass} tabular`}
+                  id="f-marca"
+                  type="text"
+                  value={formData.marca}
+                  onChange={(e) => setFormData({ ...formData, marca: e.target.value })}
+                  className={inputClass}
                 />
               </div>
               <div>
@@ -180,10 +180,52 @@ export default function AdminPanel({
               </div>
             </div>
 
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="f-precio" className={labelClass}>Precio de venta</label>
+                <input
+                  id="f-precio"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  required
+                  inputMode="decimal"
+                  value={formData.precio}
+                  onChange={(e) => setFormData({ ...formData, precio: e.target.value })}
+                  className={`${inputClass} tabular`}
+                />
+              </div>
+              <div>
+                <label htmlFor="f-regular" className={labelClass}>Precio regular</label>
+                <input
+                  id="f-regular"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  inputMode="decimal"
+                  placeholder="Opcional"
+                  aria-describedby="f-regular-hint"
+                  value={formData.precioRegular}
+                  onChange={(e) => setFormData({ ...formData, precioRegular: e.target.value })}
+                  className={`${inputClass} tabular`}
+                />
+              </div>
+            </div>
+            <p id="f-regular-hint" className="-mt-2 text-xs text-ink-mute">
+              Si pones un precio regular mayor, el producto se muestra en oferta.
+            </p>
+
             {formData.precio && Number(formData.precio) > 0 && (
-              <div className="flex items-center gap-3 rounded-[4px] bg-shelf px-3 py-2.5">
+              <div className="flex items-center justify-between gap-3 rounded-[6px] bg-ground px-3 py-2.5">
                 <span className="text-xs font-semibold text-ink-soft">Así se verá:</span>
-                <PriceTag value={formData.precio} color={formColor} size="sm" />
+                <div className="flex items-center gap-2">
+                  {previewPct !== null && (
+                    <span className="tabular rounded-[4px] bg-sale px-2 py-1 text-xs font-bold leading-none text-panel">
+                      -{previewPct}%
+                    </span>
+                  )}
+                  <Price precio={formData.precio} precioRegular={formData.precioRegular || null} size="sm" />
+                </div>
               </div>
             )}
 
@@ -223,7 +265,7 @@ export default function AdminPanel({
           </form>
         </section>
 
-        <section aria-label="Productos" className="overflow-hidden rounded-[4px] border border-line bg-panel">
+        <section aria-label="Productos" className="overflow-hidden rounded-[8px] border border-line bg-panel">
           {products.length === 0 ? (
             <div className="px-6 py-14 text-center">
               <p className="font-semibold">Todavía no hay productos.</p>
@@ -246,13 +288,12 @@ export default function AdminPanel({
                 </thead>
                 <tbody className="divide-y divide-line">
                   {products.map((product) => {
-                    const color = categoryColor(product.category);
                     const isEditing = editingId === product.id;
                     return (
                       <tr
                         key={product.id}
                         className={`transition-colors duration-150 ${
-                          isEditing ? 'bg-sign/10' : 'hover:bg-ground'
+                          isEditing ? 'bg-volt/15' : 'hover:bg-ground'
                         } ${deletingId === product.id ? 'opacity-50' : ''}`}
                       >
                         <td className="px-3 py-3 sm:px-4">
@@ -264,21 +305,25 @@ export default function AdminPanel({
                             />
                             <div className="min-w-0">
                               <p className="font-semibold text-ink">{product.nombre}</p>
-                              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-mute md:hidden">
-                                <Swatch color={color} className="size-2" />
-                                {product.category?.nombre ?? 'Sin categoría'}
+                              <p className="mt-0.5 text-xs text-ink-mute">
+                                {product.marca ?? 'Sin marca'}
+                                <span className="md:hidden"> · {product.category?.nombre ?? 'Sin categoría'}</span>
                               </p>
                             </div>
                           </div>
                         </td>
                         <td className="hidden px-4 py-3 text-ink-soft md:table-cell">
-                          <span className="inline-flex items-center gap-1.5">
-                            <Swatch color={color} className="size-2" />
-                            {product.category?.nombre ?? 'Sin categoría'}
-                          </span>
+                          {product.category?.nombre ?? 'Sin categoría'}
                         </td>
                         <td className="px-2 py-3 sm:px-4">
-                          <PriceTag value={product.precio} color={color} size="sm" />
+                          <div className="flex items-start gap-2">
+                            <Price precio={product.precio} precioRegular={product.precioRegular} size="sm" />
+                            <DiscountBadge
+                              precio={product.precio}
+                              precioRegular={product.precioRegular}
+                              className="hidden sm:inline-block"
+                            />
+                          </div>
                         </td>
                         <td className="whitespace-nowrap px-2 py-3 text-right sm:px-4">
                           <button

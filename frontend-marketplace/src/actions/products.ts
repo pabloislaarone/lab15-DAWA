@@ -11,6 +11,8 @@ export interface ProductInput {
   descripcion?: string;
   categoryId: number | null;
   imageUrl?: string;
+  marca?: string;
+  precioRegular?: number | null;
 }
 
 export interface ActionResult {

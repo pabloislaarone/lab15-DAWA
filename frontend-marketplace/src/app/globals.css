@@ -3,28 +3,26 @@
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Puesto: melamina, tinta y letrero */
-  --color-ground: #f2f4f5;
+  /* Voltio: azul noche, amarillo voltaje */
+  --color-night: #0c1b33;
+  --color-night-deep: #08142a;
+  --color-night-soft: #1d3a66;
+  --color-volt: #ffd23f;
+  --color-volt-deep: #f2bd00;
+
+  --color-ground: #f3f5f8;
   --color-panel: #ffffff;
-  --color-shelf: #e6e9ea;
-  --color-line: #d3d7d9;
-  --color-ink: #141513;
-  --color-ink-soft: #4a4d46;
-  --color-ink-mute: #6b6f66;
-  --color-sign: #ff6a1a;
-  --color-sign-deep: #e0520a;
+  --color-shelf: #eaeef3;
+  --color-line: #dfe4eb;
+  --color-ink: #111a2b;
+  --color-ink-soft: #46506a;
+  --color-ink-mute: #6a7389;
 
-  /* Cartulinas fosforescentes (una por categoría) */
-  --color-tag-naranja: #ff8a3d;
-  --color-tag-lima: #c8f03c;
-  --color-tag-amarillo: #ffe14d;
-  --color-tag-rosa: #ff7eb6;
-  --color-tag-celeste: #6fe0ff;
-  --color-tag-lila: #c9a8ff;
-
-  /* Estados */
-  --color-ok: #1f7a3d;
-  --color-ok-bg: #e6f4ea;
+  /* Ofertas y estados */
+  --color-sale: #d92d3a;
+  --color-sale-bg: #fdecee;
+  --color-ok: #17803d;
+  --color-ok-bg: #e7f5ec;
   --color-error: #b42318;
   --color-error-bg: #fdecea;
 }
@@ -38,18 +36,18 @@ html {
 }
 
 ::selection {
-  background: var(--color-tag-lima);
-  color: var(--color-ink);
+  background: var(--color-volt);
+  color: var(--color-night);
 }
 
 input,
 textarea,
 select {
-  caret-color: var(--color-sign-deep);
+  caret-color: var(--color-night-soft);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-night-soft);
   outline-offset: 2px;
 }
 
@@ -57,14 +55,8 @@ a {
   text-underline-offset: 3px;
 }
 
-/* Números de precio y tablas con cifras alineadas */
 .tabular {
   font-variant-numeric: tabular-nums;
-}
-
-/* Fuente condensada para precios y la placa del puesto */
-.condensed {
-  font-stretch: 68%;
 }
 
 * {

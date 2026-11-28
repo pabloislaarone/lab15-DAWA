@@ -5,28 +5,40 @@ import { verifyToken } from '@/lib/jwt';
 
 const AUTH_PAGES = ['/login', '/register'];
 
+// Matriz de la tarea:
+//   público (sin sesión): "/", "/products/[id]"
+//   CUSTOMER:             "/", "/products/[id]"
+//   ADMIN:                "/", "/products/[id]", "/admin"
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  const user = await verifyToken(req.cookies.get(TOKEN_COOKIE)?.value);
-  const isAuthPage = AUTH_PAGES.includes(pathname);
+  const token = req.cookies.get(TOKEN_COOKIE)?.value;
+  const user = await verifyToken(token);
 
   // Login y registro: si ya hay sesión, se manda al inicio
-  if (isAuthPage) {
+  if (AUTH_PAGES.includes(pathname)) {
     return user ? NextResponse.redirect(new URL('/', req.url)) : NextResponse.next();
   }
 
-  // Sin sesión (o token vencido): al login
-  if (!user) {
-    const url = new URL('/login', req.url);
-    if (pathname !== '/') url.searchParams.set('from', pathname);
-    const res = NextResponse.redirect(url);
-    res.cookies.delete(TOKEN_COOKIE);
-    return res;
+  if (pathname.startsWith('/admin')) {
+    // Sin sesión (o token vencido): al login y luego de vuelta a /admin
+    if (!user) {
+      const url = new URL('/login', req.url);
+      url.searchParams.set('from', pathname);
+      const res = NextResponse.redirect(url);
+      if (token) res.cookies.delete(TOKEN_COOKIE);
+      return res;
+    }
+    // CUSTOMER no puede entrar a /admin
+    if (user.role !== 'ADMIN') {
+      return NextResponse.redirect(new URL('/?denied=1', req.url));
+    }
   }
 
-  // /admin solo para ADMIN; CUSTOMER solo puede ver "/" y "/products/[id]"
-  if (pathname.startsWith('/admin') && user.role !== 'ADMIN') {
-    return NextResponse.redirect(new URL('/?denied=1', req.url));
+  // Token vencido en una página pública: se limpia la cookie y se sigue navegando
+  if (token && !user) {
+    const res = NextResponse.next();
+    res.cookies.delete(TOKEN_COOKIE);
+    return res;
   }
 
   return NextResponse.next();

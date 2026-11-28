@@ -8,8 +8,8 @@ import Footer from '@/components/Footer';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Puesto 404',
-  description: 'Catálogo de tecnología con precios en soles',
+  title: 'Voltio · Electrodomésticos',
+  description: 'Electrodomésticos para la casa con precios en soles',
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es">
-      <body className="min-h-screen flex flex-col bg-ground text-ink">
+      <body className="flex min-h-screen flex-col bg-ground text-ink">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

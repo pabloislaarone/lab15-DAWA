@@ -1,203 +1,176 @@
 ---
-name: Puesto 404
-description: Catálogo de tecnología con precios en soles, como un stand de galería en Lima
+name: Voltio
+description: Tienda de electrodomésticos con precios en soles
 colors:
-  sign: "#ff6a1a"
-  sign-deep: "#e0520a"
-  ink: "#141513"
-  ink-soft: "#4a4d46"
-  ink-mute: "#6b6f66"
-  ground: "#f2f4f5"
+  night: "#0c1b33"
+  night-deep: "#08142a"
+  night-soft: "#1d3a66"
+  volt: "#ffd23f"
+  volt-deep: "#f2bd00"
+  ground: "#f3f5f8"
   panel: "#ffffff"
-  shelf: "#e6e9ea"
-  line: "#d3d7d9"
-  tag-naranja: "#ff8a3d"
-  tag-lima: "#c8f03c"
-  tag-amarillo: "#ffe14d"
-  tag-rosa: "#ff7eb6"
-  tag-celeste: "#6fe0ff"
-  tag-lila: "#c9a8ff"
-  ok: "#1f7a3d"
-  ok-bg: "#e6f4ea"
+  shelf: "#eaeef3"
+  line: "#dfe4eb"
+  ink: "#111a2b"
+  ink-soft: "#46506a"
+  ink-mute: "#6a7389"
+  sale: "#d92d3a"
+  ok: "#17803d"
   error: "#b42318"
-  error-bg: "#fdecea"
 typography:
+  hero:
+    fontFamily: "Archivo Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
   page-title:
     fontFamily: "Archivo Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 700
-    lineHeight: 1.1
+    fontSize: "1.875rem"
+    fontWeight: 800
+    lineHeight: 1.2
     letterSpacing: "-0.025em"
   section-title:
     fontFamily: "Archivo Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    fontSize: "1.5rem"
     fontWeight: 700
-    lineHeight: 1.4
+    lineHeight: 1.25
   body:
     fontFamily: "Archivo Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.6
-  label:
-    fontFamily: "Archivo Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1.4
   price:
     fontFamily: "Archivo Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 900
-    lineHeight: 1
-    letterSpacing: "-0.025em"
+    fontSize: "1.25rem"
+    fontWeight: 800
+    lineHeight: 1.2
 rounded:
-  plate: "3px"
   sm: "4px"
+  md: "6px"
+  lg: "8px"
+  xl: "10px"
   full: "9999px"
 spacing:
   xs: "4px"
   sm: "8px"
   md: "16px"
   lg: "24px"
-  xl: "32px"
+  xl: "48px"
 components:
   button-primary:
-    backgroundColor: "{colors.ink}"
+    backgroundColor: "{colors.night}"
     textColor: "{colors.panel}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     padding: "10px 16px"
   button-primary-hover:
-    backgroundColor: "#2a2c28"
-  button-secondary:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "10px 16px"
+    backgroundColor: "{colors.night-soft}"
+  button-accent:
+    backgroundColor: "{colors.volt}"
+    textColor: "{colors.night}"
+    rounded: "{rounded.md}"
+    padding: "12px 20px"
+  button-accent-hover:
+    backgroundColor: "{colors.volt-deep}"
   input:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     padding: "8px 12px"
-  chip:
+  header:
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.panel}"
+  product-card:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
-    padding: "6px 14px"
-  chip-active:
-    backgroundColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+  discount-badge:
+    backgroundColor: "{colors.sale}"
     textColor: "{colors.panel}"
-  nav-band:
-    backgroundColor: "{colors.sign}"
-    textColor: "{colors.ink}"
-    height: "64px"
-  brand-plate:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.panel}"
-    rounded: "{rounded.plate}"
-    typography: "{typography.price}"
-  price-tag:
-    textColor: "{colors.ink}"
-    typography: "{typography.price}"
-    height: "40px"
+    rounded: "{rounded.sm}"
+    padding: "4px 8px"
 ---
 
-# Design System: Puesto 404
+# Design System: Voltio
 
 ## Overview
 
-**Creative North Star: "El stand de la galería"**
+**Creative North Star: "La tienda del barrio, bien hecha"**
 
-Puesto 404 se lee como un stand de tecnología en una galería de Lima: un letrero naranja arriba, una vitrina ordenada y precios escritos en cartulinas fosforescentes que se ven antes que cualquier otra cosa. Es una pantalla para trabajar (encontrar un producto, comparar precios, administrar el catálogo), así que la estructura es la de cualquier tienda: navegación, filtros, tarjetas y tabla estándar. El mundo del stand aporta solo el tipo de letra, los colores, la densidad y un gesto propio: la cartulina de precio.
+Voltio es una tienda de electrodomésticos con la estructura que el comprador peruano ya conoce del retail: barra superior, cabecera con buscador al centro, menú de categorías, banner, accesos por categoría, ofertas y un footer con columnas. Nada se reinventa; el valor está en ejecutar esa estructura con orden y acabado.
 
-El fondo es blanco melamina frío; el color fuerte vive en dos lugares: la franja del letrero y las cartulinas, una por categoría. Todo lo demás es tinta casi negra sobre blanco.
+La cabecera y el footer son azul noche; el amarillo voltaje marca lo accionable de la marca (buscador, logo, botón del banner, botón Administrar). El rojo se reserva para descuentos. El resto es blanco y gris muy claro, para que las fotos de producto manden.
 
 **Key Characteristics:**
-- Franja naranja de letrero con placa negra "PUESTO 404" en condensada negra.
-- Precio como cartulina recortada con perforación, en el color de la categoría.
-- Una sola familia tipográfica (Archivo) con dos anchos: normal para la interfaz, condensada para precios y placa.
-- Interfaz estándar: chips, tabla, inputs y botones que cualquier comprador ya sabe usar.
+- Cabecera azul noche con buscador central y acceso de cuenta.
+- Menú de categorías blanco con subrayado amarillo en la activa.
+- Tarjetas blancas con foto cuadrada, insignia de descuento y precio regular tachado sobre el precio oferta.
+- El catálogo es público; /admin solo para administradores.
 
 ## Colors
 
 ### Primary
-- **Letrero** (`sign`, #ff6a1a): solo la franja superior y el número de la placa. Nunca en botones ni texto.
+- **Azul noche** (`night`, #0c1b33): cabecera, footer, botón principal, categoría activa en la barra lateral.
+
+### Secondary
+- **Amarillo voltaje** (`volt`, #ffd23f): botón del buscador, logo, botón del banner, botón Administrar, selección de texto.
 
 ### Tertiary
-- **Cartulinas** (`tag-naranja`, `tag-lima`, `tag-amarillo`, `tag-rosa`, `tag-celeste`, `tag-lila`): una por categoría (Laptops, Periféricos, Monitores, Audio, Smartwatches, Almacenamiento). Aparecen en la etiqueta de precio, en el chip activo del filtro y en la muestra de color junto al nombre de la categoría. Un producto sin categoría usa amarillo.
+- **Rojo oferta** (`sale`, #d92d3a): insignia de descuento y precio oferta. Nada más.
 
 ### Neutral
-- **Tinta** (`ink`, #141513): texto, botón principal, chip "Todas" activo, placa.
-- **Tinta suave / tenue** (`ink-soft`, `ink-mute`): descripciones, metadatos, conteos.
-- **Melamina** (`ground`, #f2f4f5): fondo de página, blanco frío.
-- **Panel** (`panel`, #ffffff): tarjetas, formularios, tabla.
-- **Repisa** (`shelf`) y **línea** (`line`): fondos secundarios y bordes.
+- **Fondo** (`ground`), **panel** (`panel`), **repisa** (`shelf`) y **línea** (`line`) para superficies y bordes; **tinta** (`ink`, `ink-soft`, `ink-mute`) para texto.
 
 ### Named Rules
-**The Una Cartulina Rule.** Cada categoría tiene un solo color de cartulina y ese color la acompaña en todas las pantallas; no se usan los colores de cartulina como decoración fuera de categoría y precio.
+**The Rojo Es Descuento Rule.** El rojo aparece solo cuando hay un descuento real (precio regular mayor que el de venta).
 
-**The Letrero Rule.** El naranja del letrero es de la franja superior; dentro de la página la acción principal es tinta negra.
+**The Amarillo Es Marca Rule.** El amarillo vive en elementos de marca y acciones destacadas; los botones de formularios son azul noche.
 
 ## Typography
 
-Archivo Variable (autohospedada con @fontsource) en todos los textos. El eje de ancho hace el trabajo de la "display": precios y placa usan `font-stretch: 68%` con peso 900 y cifras tabulares.
+Archivo Variable (autohospedada con @fontsource) en todo. Pesos 800 para títulos y precios, 600 a 700 para etiquetas y navegación, 400 para texto. Cifras tabulares en precios y conteos.
 
 ### Hierarchy
-- **Título de página** (700, 2.25rem en escritorio, 1.875rem en móvil): "Catálogo", nombre de la categoría, "Administrar productos".
-- **Título de producto** (700, 2.25rem en detalle; 600, 15px en tarjeta).
-- **Etiqueta** (600, 0.875rem): labels de formulario, chips, navegación.
-- **Cuerpo** (400, 0.875rem a 1rem, interlineado 1.6): descripciones, máximo 65ch.
-- **Precio** (900 condensada, tabular): 17px en tabla, 24px en tarjeta, 48px en detalle; "S/" en 600 más pequeño.
-
-### Named Rules
-**The Condensada Solo Para Cifras Rule.** La condensada negra se reserva para precios, la placa y el 404; títulos, botones y etiquetas usan el ancho normal.
+- **Hero** (800, 3rem en escritorio): titular del banner.
+- **Título de página** (800, 1.875rem): listados, detalle, Administrar productos.
+- **Título de sección** (700, 1.5rem): Compra por categoría, Ofertas de la semana, Todos los productos.
+- **Cuerpo** (400, 15px, interlineado 1.6): descripciones, máximo 65ch.
+- **Precio** (800): 16px en tabla, 20px en tarjeta, 36px en detalle; regular tachado más pequeño encima.
 
 ## Layout
 
-Contenedor de 80rem (7xl) con márgenes de 16/24/32px. Vitrina en grilla: 2 columnas en móvil, 3 en tablet, 4 en escritorio, 16px entre columnas y 24px entre filas. Detalle en dos columnas (foto cuadrada y datos) que se apilan en móvil. Admin: formulario de 22rem pegajoso a la izquierda y tabla a la derecha; en móvil se apilan y la tabla oculta la miniatura y la columna de categoría (la categoría pasa bajo el nombre). En móvil la navegación baja a una segunda fila del letrero y los chips se desplazan en horizontal.
+Contenedor de 80rem con márgenes de 16/24/32px. Cabecera en grilla: logo, buscador y cuenta en una fila en escritorio; en móvil el buscador baja a una segunda fila. Inicio: banner, 6 accesos de categoría (3 por fila en móvil), ofertas (4) y todos los productos en grilla de 2/3/4 columnas. Listado y búsqueda: migas de pan, título con conteo, barra lateral de categorías en escritorio y grilla de 3 columnas. Detalle: panel blanco con foto y datos en dos columnas, luego "Más en" la categoría.
 
 ## Elevation & Depth
 
-Plano por defecto: bordes de 1px en `line`. Profundidad solo en tres casos: la cartulina (sombra suave con desplazamiento, aplicada con `drop-shadow` porque el recorte la cortaría), la tarjeta al pasar el mouse (sube 2px y gana sombra difusa) y la tarjeta de acceso (sombra amplia y suave).
-
-### Shadow Vocabulary
-- **Cartulina:** `drop-shadow(0 2px 3px rgba(20,21,19,0.22))`.
-- **Tarjeta hover:** `0 8px 20px -8px rgba(20,21,19,0.25)`.
-- **Panel de acceso:** `0 10px 30px -18px rgba(20,21,19,0.35)`.
+Plano con bordes de 1px. Sombra solo al pasar el mouse por tarjetas (`0 10px 24px -12px rgba(12,27,51,0.35)`) y en el panel de acceso. El banner usa un velo azul noche degradado sobre la foto para que el texto se lea.
 
 ## Shapes
 
-Esquinas casi rectas: 4px en tarjetas, inputs y botones; 3px en placa y enlaces de navegación; chips en píldora. La cartulina es la única forma propia: rectángulo con punta recortada a la izquierda (clip-path de 5 puntos) y una perforación circular del color del fondo.
+Radios suaves: 4px en insignias, 6px en botones e inputs, 8px en tarjetas, 10px en banner y paneles grandes; logo e íconos de categoría en círculo.
 
 ## Components
 
 ### Buttons
-Principal en tinta con texto blanco, hover a #2a2c28; secundario blanco con borde `line` que pasa a tinta en hover. Deshabilitados al 60% de opacidad. Acciones de tabla como botones de texto con ícono (Lucide, trazo 2.25); en móvil solo el ícono, con etiqueta accesible.
-
-### Chips
-Filtro de categorías: píldora blanca con muestra de color; activa se rellena con su cartulina y borde tinta; "Todas" activa va en tinta.
+Principal azul noche con texto blanco (hover azul más claro). Acento amarillo con texto azul noche para el banner y Administrar. Secundario blanco con borde. Acciones de tabla como botones de texto con ícono Lucide; en móvil solo ícono con etiqueta accesible.
 
 ### Cards / Containers
-Tarjeta de producto: foto 4:3, cartulina montada sobre el borde inferior de la foto, nombre, descripción en 2 líneas y categoría con muestra al pie. Sin foto: repisa gris con ícono y "Sin foto".
+Tarjeta de producto: foto cuadrada con leve zoom al pasar el mouse, insignia "-X%" arriba a la izquierda, nombre en 2 líneas, marca y categoría, y precio al pie.
 
 ### Inputs / Fields
-Blancos con borde `line`, hover más oscuro, foco con borde tinta y anillo naranja translúcido; cursor de texto naranja.
+Blancos con borde `line`, foco con borde azul y anillo azul translúcido. El buscador es blanco con botón amarillo pegado.
 
 ### Navigation
-Franja naranja de 64px con placa, enlaces (activo en tinta con texto blanco), nombre del usuario y su rol (o su correo si el nombre ya es el rol) y botón "Salir".
-
-### Cartulina de precio
-`PriceTag` en tres tamaños (sm, md, lg). Recibe el color de la categoría. Aparece en tarjeta, detalle, tabla del admin y en la vista previa del formulario ("Así se verá").
+Barra superior azul más oscura con aviso de demostración y estado de sesión; cabecera azul noche; menú de categorías blanco con desplazamiento horizontal en móvil.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** mostrar todo precio con la cartulina de su categoría y "S/" con dos decimales.
-- **Do** mantener navegación, filtros, tabla y formularios como controles estándar.
-- **Do** usar tinta negra para la acción principal de cada pantalla.
-- **Do** escribir errores que digan el problema y cómo seguir.
+- **Do** mostrar el precio regular tachado y la insignia solo cuando hay descuento real.
+- **Do** mantener el aviso de tienda de demostración en la barra superior y el footer.
+- **Do** usar fotos reales de producto en formato cuadrado.
 
 ### Don't:
-- **Don't** rotar cartulinas, añadir texturas de papel ni efectos de marcador: el gesto es la forma, no un disfraz.
-- **Don't** usar el naranja del letrero en botones o textos.
-- **Don't** poner etiquetas pequeñas encima de los títulos (kickers).
-- **Don't** usar la condensada negra en títulos o botones.
-- **Don't** inventar stock, reseñas, descuentos ni envíos: la tienda no los tiene.
+- **Don't** mostrar carrito, envíos, cuotas ni reseñas: la tienda no los tiene.
+- **Don't** usar el rojo fuera de descuentos ni el amarillo en botones de formulario.
+- **Don't** poner etiquetas pequeñas encima de los títulos (kickers): la marca va debajo del nombre en las tarjetas.

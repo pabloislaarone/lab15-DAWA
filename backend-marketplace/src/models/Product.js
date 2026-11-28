@@ -34,6 +34,16 @@ const Product = sequelize.define('Product', {
     type: DataTypes.STRING(500),
     allowNull: true,
     field: 'ImageUrl'
+  },
+  marca: {
+    type: DataTypes.STRING(60),
+    allowNull: true
+  },
+  // Precio antes del descuento (opcional); si existe debe ser mayor que precio
+  precioRegular: {
+    type: DataTypes.DECIMAL(10, 2),
+    allowNull: true,
+    field: 'PrecioRegular'
   }
 }, {
   tableName: 'products',

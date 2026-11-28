@@ -6,7 +6,9 @@ export interface Category {
 export interface Product {
   id: number;
   nombre: string;
-  precio: number;
+  marca?: string | null;
+  precio: number | string;
+  precioRegular?: number | string | null;
   descripcion?: string;
   categoryId?: number | null;
   imageUrl?: string | null;

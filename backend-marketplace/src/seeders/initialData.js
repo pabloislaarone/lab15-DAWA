@@ -2,7 +2,7 @@ const bcrypt = require('bcryptjs');
 const { Role, User, Category } = require('../models');
 const ROLES = require('../config/roles');
 
-const CATEGORIES = ['Laptops', 'Periféricos', 'Monitores', 'Audio', 'Smartwatches', 'Almacenamiento'];
+const CATEGORIES = ['Refrigeración', 'Lavado', 'Cocina', 'Televisores', 'Audio', 'Climatización'];
 
 // Crea roles, categorías y los usuarios de prueba si todavía no existen
 const seedInitialData = async () => {

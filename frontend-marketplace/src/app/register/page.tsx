@@ -3,7 +3,7 @@ import RegisterForm from '@/components/RegisterForm';
 
 export default function RegisterPage() {
   return (
-    <AuthCard title="Crea tu cuenta" intro="Con tu cuenta puedes revisar el catálogo completo y cada producto.">
+    <AuthCard title="Crea tu cuenta" intro="Regístrate en Voltio en menos de un minuto.">
       <RegisterForm />
     </AuthCard>
   );

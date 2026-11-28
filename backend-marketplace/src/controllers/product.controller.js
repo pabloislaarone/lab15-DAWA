@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 const { Product, Category } = require('../models');
 
 const includeCategory = [{ model: Category, as: 'category', attributes: ['id', 'nombre'] }];
@@ -8,6 +9,16 @@ const parseCategoryId = (value) => {
   if (value === null || value === '') return null;
   return Number(value);
 };
+
+// Convierte '' o undefined en null para el precio regular
+const parseRegular = (value) => {
+  if (value === undefined) return undefined;
+  if (value === null || value === '') return null;
+  return Number(value);
+};
+
+const regularIsValid = (precioRegular, precio) =>
+  precioRegular === null || precioRegular === undefined || Number(precioRegular) > Number(precio);
 
 const categoryExists = async (categoryId) => {
   if (categoryId === null || categoryId === undefined) return true;
@@ -20,6 +31,14 @@ exports.getAllProducts = async (req, res) => {
     const where = {};
     if (req.query.categoryId) {
       where.categoryId = Number(req.query.categoryId);
+    }
+    // Búsqueda por nombre o marca
+    const q = (req.query.q || '').trim();
+    if (q) {
+      where[Op.or] = [
+        { nombre: { [Op.like]: `%${q}%` } },
+        { marca: { [Op.like]: `%${q}%` } }
+      ];
     }
 
     const products = await Product.findAll({
@@ -71,8 +90,9 @@ exports.getProductById = async (req, res) => {
 
 exports.createProduct = async (req, res) => {
   try {
-    const { nombre, precio, descripcion, imageUrl } = req.body;
+    const { nombre, precio, descripcion, imageUrl, marca } = req.body;
     const categoryId = parseCategoryId(req.body.categoryId);
+    const precioRegular = parseRegular(req.body.precioRegular);
 
     if (!nombre || !precio) {
       return res.status(400).json({
@@ -90,6 +110,14 @@ exports.createProduct = async (req, res) => {
       });
     }
 
+    if (!regularIsValid(precioRegular, precio)) {
+      return res.status(400).json({
+        success: false,
+        message: 'El precio regular debe ser mayor que el precio de venta',
+        data: null
+      });
+    }
+
     if (!(await categoryExists(categoryId))) {
       return res.status(400).json({
         success: false,
@@ -103,7 +131,9 @@ exports.createProduct = async (req, res) => {
       precio,
       descripcion,
       categoryId: categoryId ?? null,
-      imageUrl: imageUrl || null
+      imageUrl: imageUrl || null,
+      marca: marca || null,
+      precioRegular: precioRegular ?? null
     });
     const product = await Product.findByPk(created.id, { include: includeCategory });
 
@@ -124,8 +154,9 @@ exports.createProduct = async (req, res) => {
 
 exports.updateProduct = async (req, res) => {
   try {
-    const { nombre, precio, descripcion, imageUrl } = req.body;
+    const { nombre, precio, descripcion, imageUrl, marca } = req.body;
     const categoryId = parseCategoryId(req.body.categoryId);
+    const precioRegular = parseRegular(req.body.precioRegular);
     const product = await Product.findByPk(req.params.id);
 
     if (!product) {
@@ -140,6 +171,16 @@ exports.updateProduct = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'El precio debe ser mayor a 0',
+        data: null
+      });
+    }
+
+    const finalPrecio = precio !== undefined ? precio : product.precio;
+    const finalRegular = precioRegular !== undefined ? precioRegular : product.precioRegular;
+    if (!regularIsValid(finalRegular, finalPrecio)) {
+      return res.status(400).json({
+        success: false,
+        message: 'El precio regular debe ser mayor que el precio de venta',
         data: null
       });
     }
@@ -159,6 +200,8 @@ exports.updateProduct = async (req, res) => {
     if (descripcion !== undefined) changes.descripcion = descripcion;
     if (categoryId !== undefined) changes.categoryId = categoryId;
     if (imageUrl !== undefined) changes.imageUrl = imageUrl || null;
+    if (marca !== undefined) changes.marca = marca || null;
+    if (precioRegular !== undefined) changes.precioRegular = precioRegular;
 
     await product.update(changes);
     await product.reload({ include: includeCategory });

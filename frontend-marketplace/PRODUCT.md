@@ -8,30 +8,33 @@ web
 
 ## Users
 
-Compradores peruanos de tecnología (laptops, periféricos, monitores, audio, smartwatches, almacenamiento) que revisan el catálogo para estudio o trabajo y comparan precios en soles. Un administrador de la tienda mantiene el catálogo.
+Compradores peruanos que buscan electrodomésticos para la casa (refrigeración, lavado, cocina, televisores, audio y climatización) y comparan precios en soles. Un administrador mantiene el catálogo.
 
 ## Product Purpose
 
-Mini marketplace del Laboratorio 15 de Desarrollo de Aplicaciones Web Avanzado (TECSUP): catálogo con filtro por categoría y detalle de producto para clientes, y un panel de administración con CRUD de productos. Éxito: un cliente encuentra un producto por categoría y ve su precio y descripción; el administrador crea, edita y elimina productos sin fricción.
+Tienda Voltio del Laboratorio 15 de Desarrollo de Aplicaciones Web Avanzado (TECSUP). Cualquier visitante navega el catálogo, busca, filtra por categoría y ve el detalle sin iniciar sesión; el administrador gestiona productos desde /admin.
 
 ## Operating Context
 
-Acceso solo con sesión iniciada (login y registro). Roles: CUSTOMER ve "/" y "/products/[id]"; ADMIN además ve "/admin". Backend Express en Render, base MySQL en Railway, frontend Next.js en Vercel.
+Login y registro con JWT. Público y CUSTOMER: "/" y "/products/[id]"; ADMIN además "/admin". Backend Express en Render, MySQL en Railway, frontend Next.js en Vercel.
 
 ## Capabilities and Constraints
 
-- Productos con nombre, precio (S/), descripción, categoría e imagen por URL.
-- Categorías fijas sembradas por el backend; el filtro del inicio usa `?categoryId=`.
-- Las páginas, rutas y permisos de la tarea no cambian con el diseño.
-- No hay carrito, pagos ni stock: no se muestran ni se prometen.
-- Nombre de la tienda: pendiente, el usuario pidió una propuesta.
+- Productos con nombre, marca, precio de venta, precio regular opcional (muestra el descuento), descripción, categoría e imagen por URL.
+- Búsqueda por nombre o marca (`?q=`) y filtro por categoría (`?categoryId=`).
+- No hay carrito, pagos, stock, envíos ni reseñas: no se muestran ni se prometen.
+
+## Brand Commitments
+
+- Nombre: Voltio (elegido por el usuario).
+- Estructura y nivel de acabado de una tienda real de retail peruano; referencia elegida por el usuario: Coolbox (organización y calidad, no su marca).
 
 ## Evidence on Hand
 
-Productos reales cargados por el usuario y los de `backend-marketplace/seed.sql` (imágenes de Unsplash). No hay reseñas, clientes, logos ni cifras de ventas: no se inventan.
+Catálogo de demostración en `backend-marketplace/seed.sql` con fotos reales de Unsplash. Productos, marcas y precios son de ejemplo y el sitio lo dice en la barra superior y el footer.
 
 ## Product Principles
 
-- Encontrar por categoría primero; el precio en soles siempre visible.
+- El catálogo se ve como una tienda real desde el primer segundo, con o sin sesión.
+- Precio en soles siempre visible; el descuento solo aparece si existe un precio regular mayor.
 - El panel de administración es una herramienta: claridad sobre adorno.
-- Mismo nivel de cuidado en catálogo, detalle, login y admin.

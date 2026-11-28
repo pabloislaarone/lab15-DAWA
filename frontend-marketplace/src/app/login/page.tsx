@@ -9,7 +9,7 @@ export default async function LoginPage({
   const { from } = await searchParams;
 
   return (
-    <AuthCard title="Inicia sesión" intro="Entra con tu cuenta para ver el catálogo y los precios.">
+    <AuthCard title="Inicia sesión" intro="Entra con tu cuenta de Voltio.">
       <LoginForm from={from || '/'} />
     </AuthCard>
   );
