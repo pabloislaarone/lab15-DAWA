@@ -1,8 +1,32 @@
-const Product = require('../models/Product');
+const { Product, Category } = require('../models');
+
+const includeCategory = [{ model: Category, as: 'category', attributes: ['id', 'nombre'] }];
+
+// Convierte '' o undefined en null para la categoría
+const parseCategoryId = (value) => {
+  if (value === undefined) return undefined;
+  if (value === null || value === '') return null;
+  return Number(value);
+};
+
+const categoryExists = async (categoryId) => {
+  if (categoryId === null || categoryId === undefined) return true;
+  if (Number.isNaN(categoryId)) return false;
+  return Boolean(await Category.findByPk(categoryId));
+};
 
 exports.getAllProducts = async (req, res) => {
   try {
-    const products = await Product.findAll();
+    const where = {};
+    if (req.query.categoryId) {
+      where.categoryId = Number(req.query.categoryId);
+    }
+
+    const products = await Product.findAll({
+      where,
+      include: includeCategory,
+      order: [['id', 'ASC']]
+    });
     res.json({
       success: true,
       message: 'Productos obtenidos correctamente',
@@ -20,7 +44,7 @@ exports.getAllProducts = async (req, res) => {
 
 exports.getProductById = async (req, res) => {
   try {
-    const product = await Product.findByPk(req.params.id);
+    const product = await Product.findByPk(req.params.id, { include: includeCategory });
 
     if (!product) {
       return res.status(404).json({
@@ -47,7 +71,8 @@ exports.getProductById = async (req, res) => {
 
 exports.createProduct = async (req, res) => {
   try {
-    const { nombre, precio, descripcion } = req.body;
+    const { nombre, precio, descripcion, imageUrl } = req.body;
+    const categoryId = parseCategoryId(req.body.categoryId);
 
     if (!nombre || !precio) {
       return res.status(400).json({
@@ -65,7 +90,22 @@ exports.createProduct = async (req, res) => {
       });
     }
 
-    const product = await Product.create({ nombre, precio, descripcion });
+    if (!(await categoryExists(categoryId))) {
+      return res.status(400).json({
+        success: false,
+        message: 'La categoría no existe',
+        data: null
+      });
+    }
+
+    const created = await Product.create({
+      nombre,
+      precio,
+      descripcion,
+      categoryId: categoryId ?? null,
+      imageUrl: imageUrl || null
+    });
+    const product = await Product.findByPk(created.id, { include: includeCategory });
 
     res.status(201).json({
       success: true,
@@ -84,7 +124,8 @@ exports.createProduct = async (req, res) => {
 
 exports.updateProduct = async (req, res) => {
   try {
-    const { nombre, precio, descripcion } = req.body;
+    const { nombre, precio, descripcion, imageUrl } = req.body;
+    const categoryId = parseCategoryId(req.body.categoryId);
     const product = await Product.findByPk(req.params.id);
 
     if (!product) {
@@ -95,7 +136,7 @@ exports.updateProduct = async (req, res) => {
       });
     }
 
-    if (precio && precio <= 0) {
+    if (precio !== undefined && precio <= 0) {
       return res.status(400).json({
         success: false,
         message: 'El precio debe ser mayor a 0',
@@ -103,7 +144,24 @@ exports.updateProduct = async (req, res) => {
       });
     }
 
-    await product.update({ nombre, precio, descripcion });
+    if (!(await categoryExists(categoryId))) {
+      return res.status(400).json({
+        success: false,
+        message: 'La categoría no existe',
+        data: null
+      });
+    }
+
+    // Solo se actualizan los campos que llegan en el body
+    const changes = {};
+    if (nombre !== undefined) changes.nombre = nombre;
+    if (precio !== undefined) changes.precio = precio;
+    if (descripcion !== undefined) changes.descripcion = descripcion;
+    if (categoryId !== undefined) changes.categoryId = categoryId;
+    if (imageUrl !== undefined) changes.imageUrl = imageUrl || null;
+
+    await product.update(changes);
+    await product.reload({ include: includeCategory });
 
     res.json({
       success: true,
