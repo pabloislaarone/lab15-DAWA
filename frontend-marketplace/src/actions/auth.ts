@@ -3,8 +3,16 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { API_URL, TOKEN_COOKIE } from '@/lib/constants';
+import { verifyToken } from '@/lib/jwt';
 import type { ApiResponse } from '@/types/product';
 import type { AuthResponse, FormState } from '@/types/auth';
+
+// Devuelve un mensaje si el frontend no puede validar el token del backend
+async function checkToken(token: string) {
+  if (!process.env.JWT_SECRET) return 'Falta la variable JWT_SECRET en el frontend';
+  if (!(await verifyToken(token))) return 'El JWT_SECRET del frontend no coincide con el del backend';
+  return null;
+}
 
 async function saveSession(token: string) {
   (await cookies()).set(TOKEN_COOKIE, token, {
@@ -40,6 +48,9 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
   const result = await postAuth('login', { email, password });
   if (!result.success || !result.data) return { error: result.message };
 
+  const tokenError = await checkToken(result.data.token);
+  if (tokenError) return { error: tokenError };
+
   await saveSession(result.data.token);
   redirect(from.startsWith('/') ? from : '/');
 }
@@ -56,6 +67,9 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
 
   const result = await postAuth('register', { nombre, email, password });
   if (!result.success || !result.data) return { error: result.message };
+
+  const tokenError = await checkToken(result.data.token);
+  if (tokenError) return { error: tokenError };
 
   await saveSession(result.data.token);
   redirect('/');
