@@ -3,6 +3,9 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
+// Todas las páginas dependen de la cookie de sesión
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'ProductStore',
   description: 'Gestión de productos',

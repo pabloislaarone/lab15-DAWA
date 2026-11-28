@@ -1,24 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Product, ApiResponse } from '@/types/product';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
-
-async function getProduct(id: string): Promise<Product | null> {
-  try {
-    const res = await fetch(`${API_URL}/products/${id}`, {
-      cache: 'no-store',
-    });
-
-    if (!res.ok) return null;
-
-    const data: ApiResponse<Product> = await res.json();
-    return data.success ? data.data : null;
-  } catch (error) {
-    console.error('Error fetching product:', error);
-    return null;
-  }
-}
+import { getProduct } from '@/lib/data';
 
 export default async function ProductDetailPage({
   params,
@@ -41,28 +23,32 @@ export default async function ProductDetailPage({
         ← Volver a productos
       </Link>
 
-      <div className="bg-white border border-gray-200 rounded-lg p-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          {product.nombre}
-        </h1>
-
-        <div className="text-3xl font-bold text-gray-900 mb-6">
-          S/ {product.precio}
-        </div>
-
-        {product.descripcion && (
-          <div className="mb-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-2">
-              Descripción
-            </h2>
-            <p className="text-gray-600 leading-relaxed">
-              {product.descripcion}
-            </p>
-          </div>
+      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+        {product.imageUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={product.imageUrl} alt={product.nombre} className="w-full max-h-96 object-cover" />
         )}
 
-        <div className="pt-6 border-t border-gray-200 text-sm text-gray-500">
-          ID del producto: {product.id}
+        <div className="p-8">
+          {product.category && (
+            <span className="text-xs uppercase tracking-wide text-gray-500">
+              {product.category.nombre}
+            </span>
+          )}
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">{product.nombre}</h1>
+
+          <div className="text-3xl font-bold text-gray-900 mb-6">S/ {product.precio}</div>
+
+          {product.descripcion && (
+            <div className="mb-6">
+              <h2 className="text-lg font-semibold text-gray-900 mb-2">Descripción</h2>
+              <p className="text-gray-600 leading-relaxed">{product.descripcion}</p>
+            </div>
+          )}
+
+          <div className="pt-6 border-t border-gray-200 text-sm text-gray-500">
+            ID del producto: {product.id}
+          </div>
         </div>
       </div>
     </div>
