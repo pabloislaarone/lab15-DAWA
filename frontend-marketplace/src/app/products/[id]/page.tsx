@@ -2,10 +2,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
 import DiscountBadge from '@/components/DiscountBadge';
+import MarkExploring from '@/components/MarkExploring';
 import Price from '@/components/Price';
 import ProductGrid from '@/components/ProductGrid';
 import ProductImage from '@/components/ProductImage';
 import { getProduct, getProducts } from '@/lib/data';
+import { needsExploreMark } from '@/lib/session';
 
 export default async function ProductDetailPage({
   params,
@@ -19,12 +21,14 @@ export default async function ProductDetailPage({
     notFound();
   }
 
+  const mark = await needsExploreMark();
   const related = product.category
     ? (await getProducts({ categoryId: String(product.category.id) })).filter((p) => p.id !== product.id).slice(0, 4)
     : [];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      {mark && <MarkExploring />}
       <nav aria-label="Ruta" className="text-sm text-ink-mute">
         <ol className="flex flex-wrap items-center gap-1">
           <li>

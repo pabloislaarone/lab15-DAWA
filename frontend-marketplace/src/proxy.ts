@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { TOKEN_COOKIE } from '@/lib/constants';
+import { EXPLORE_COOKIE, TOKEN_COOKIE } from '@/lib/constants';
 import { verifyToken } from '@/lib/jwt';
 
 const AUTH_PAGES = ['/login', '/register'];
@@ -9,6 +9,8 @@ const AUTH_PAGES = ['/login', '/register'];
 //   público (sin sesión): "/", "/products/[id]"
 //   CUSTOMER:             "/", "/products/[id]"
 //   ADMIN:                "/", "/products/[id]", "/admin"
+// La primera visita sin sesión a "/" muestra el login con la opción "Explorar la tienda".
+// Quien llega por un enlace a un producto, categoría o búsqueda entra directo (ver MarkExploring).
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const token = req.cookies.get(TOKEN_COOKIE)?.value;
@@ -32,16 +34,22 @@ export default async function proxy(req: NextRequest) {
     if (user.role !== 'ADMIN') {
       return NextResponse.redirect(new URL('/?denied=1', req.url));
     }
+    return NextResponse.next();
   }
 
-  // Token vencido en una página pública: se limpia la cookie y se sigue navegando
-  if (token && !user) {
-    const res = NextResponse.next();
-    res.cookies.delete(TOKEN_COOKIE);
+  const exploring = req.cookies.has(EXPLORE_COOKIE);
+
+  // Primera visita sin sesión a la portada: primero el login
+  if (!user && !exploring && pathname === '/' && req.nextUrl.search === '') {
+    const res = NextResponse.redirect(new URL('/login', req.url));
+    if (token) res.cookies.delete(TOKEN_COOKIE);
     return res;
   }
 
-  return NextResponse.next();
+  const res = NextResponse.next();
+  // Token vencido en una página pública: se limpia la cookie y se sigue navegando
+  if (token && !user) res.cookies.delete(TOKEN_COOKIE);
+  return res;
 }
 
 export const config = {

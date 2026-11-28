@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
+import MarkExploring from '@/components/MarkExploring';
 import Notice from '@/components/Notice';
 import ProductGrid from '@/components/ProductGrid';
 import { categoryIcon } from '@/lib/categoryIcons';
 import { getCategories, getProducts } from '@/lib/data';
+import { needsExploreMark } from '@/lib/session';
 import { discountPercent } from '@/lib/format';
 import type { Category, Product } from '@/types/product';
 
@@ -16,12 +18,21 @@ export default async function HomePage({
 }) {
   const { categoryId, q, denied } = await searchParams;
   const query = q?.trim() || undefined;
-  const [products, categories] = await Promise.all([getProducts({ categoryId, q: query }), getCategories()]);
+  const [products, categories, mark] = await Promise.all([
+    getProducts({ categoryId, q: query }),
+    getCategories(),
+    needsExploreMark(),
+  ]);
 
-  const deniedNotice = denied && (
-    <Notice tone="error" className="mb-6">
-      Tu cuenta es de cliente: la administración de productos es solo para administradores.
-    </Notice>
+  const deniedNotice = (
+    <>
+      {mark && <MarkExploring />}
+      {denied && (
+        <Notice tone="error" className="mb-6">
+          Tu cuenta es de cliente: la administración de productos es solo para administradores.
+        </Notice>
+      )}
+    </>
   );
 
   if (categoryId || query) {

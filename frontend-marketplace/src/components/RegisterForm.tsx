@@ -49,7 +49,11 @@ export default function RegisterForm() {
         ¿Ya tienes cuenta?{' '}
         <Link href="/login" className="font-semibold text-ink underline">
           Inicia sesión
-        </Link>
+        </Link>{' '}
+        o{' '}
+        <a href="/explorar" className="font-semibold text-ink underline">
+          explora la tienda
+        </a>
       </p>
     </form>
   );
